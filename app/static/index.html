@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ActiveLab: which labels are worth buying?</title>
+<meta name="description" content="Compare random labelling, uncertainty sampling and committee disagreement as a labelling budget grows, on simulated problems or your own pasted CSV.">
+<link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header class="top"><div class="wrap">
+  <p class="tag">ACTIVELAB</p>
+  <h1>If you can only label 100 examples, which 100?</h1>
+  <p class="sub">Active learning lets a model pick the next example to label. Here it competes with picking at random, with the true results measured on held-out data.</p>
+</div></header>
+<main class="wrap">
+  <section class="panel">
+    <p class="lbl">Labelling problem</p><div class="chips" id="sets"></div><p class="muted" id="sdesc"></p>
+    <div class="row"><span class="seed">sample <b id="sd">1</b></span><button class="btn" id="ns">New sample</button></div>
+  </section>
+  <section class="panel"><h2>Accuracy as labels are bought</h2>
+    <p class="muted" id="cnote"></p>
+    <div id="chart" class="chart"></div><div id="legend" class="legend"></div></section>
+  <section class="panel"><h2>At 20, 50 and 100 labels</h2><div id="scores" class="tblw"></div></section>
+  <section class="panel"><h2>Benchmark (generated data)</h2><div id="bench"><p class="muted">Loading...</p></div></section>
+  <section class="panel"><h2>Try your own data</h2>
+    <p class="muted">Paste a CSV with a header, numeric feature columns and a <b>label</b> column of 0 or 1 (150 to 5,000 rows). 30% is held out for testing and the rest is the pool to buy labels from. Nothing is stored.</p>
+    <textarea id="up" spellcheck="false" placeholder="x1,x2,label&#10;0.4,1.2,1&#10;..."></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn pri" id="go">Compare strategies</button><button class="btn" id="ex">Fill example</button></div>
+    <div id="uo" style="margin-top:10px"></div>
+  </section>
+  <section class="panel notes"><h2>Read this before trusting a curve</h2><ul>
+    <li>The data is simulated: two informative features plus three noise features, and a logistic regression as the model. Real problems differ.</li>
+    <li>Accuracy here is balanced accuracy, the average of the two class recalls, with a 50% cut-off. With rare positives it can fall as labels arrive, because the model leans toward the majority class.</li>
+    <li>Gains over random are small in most settings, around one point. The benchmark shows each gain with its standard error so you can see which ones are real.</li>
+    <li>Uncertainty sampling did worse than random with rare positives, at least in this setup. Committee disagreement did not.</li>
+    <li>Labels are bought five at a time, starting from 10 random labels, 5 per class. Real projects usually cannot start with a balanced set.</li>
+    <li>The curves on screen are an average of 12 random starts, so a single project would see more spread.</li>
+  </ul></section>
+</main>
+<footer class="wrap foot"><p>A project by Sandeep Sagar &middot; <a href="https://github.com/sandeep-136/activelab" target="_blank" rel="noopener">source</a> &middot; free hosting, the first load after idle can take up to a minute</p></footer>
+<script src="/static/app.js"></script>
+</body></html>
