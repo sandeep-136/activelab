@@ -1,6 +1,6 @@
-# ActiveLab
+# LabelBudget
 
-If you can only label 100 examples, which 100? ActiveLab compares three ways to choose the next label, random, uncertainty sampling and committee disagreement, as the labelling budget grows, with accuracy measured on held-out data. Use simulated problems or paste your own CSV.
+If you can only label 100 examples, which 100? LabelBudget compares three ways to choose the next label, random, uncertainty sampling and committee disagreement, as the labelling budget grows, with accuracy measured on held-out data. Use simulated problems or paste your own CSV.
 
 Live demo: https://activelab-489w.onrender.com (free hosting, the first load after idle can take up to a minute)
 

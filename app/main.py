@@ -12,7 +12,7 @@ from . import active, evaluate, parse, sim
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 COMMIT = (os.environ.get("RENDER_GIT_COMMIT") or "dev")[:7]
-app = FastAPI(title="ActiveLab", docs_url=None, redoc_url=None)
+app = FastAPI(title="LabelBudget", docs_url=None, redoc_url=None)
 
 
 class Upload(BaseModel):
